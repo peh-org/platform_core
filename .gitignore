@@ -1,4 +1,5 @@
 pe-sandbox-config
+oidc-ca.crt
 
 # Local .terraform directories
 .terraform/

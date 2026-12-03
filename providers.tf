@@ -14,6 +14,10 @@ terraform {
       source  = "fluxcd/flux"
       version = "~> 1.10.0"
     }
+    kubernetes = {
+      source = "hashicorp/kubernetes"
+      version = "~> 3.5.0"
+    }
   }
 
   encryption {
@@ -51,4 +55,8 @@ provider "flux" {
       password = var.platform_gitops_github_pat
     }
   }
+}
+
+provider "kubernetes" {
+  config_path = "${resource.kind_cluster.dev.name}-config"
 }

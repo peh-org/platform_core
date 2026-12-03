@@ -65,13 +65,22 @@ resource "kind_cluster" "dev" {
         container_port = 30080
         host_port      = 30080
       }
+      extra_port_mappings {   # For Istio Gateway NodePort
+        container_port = 30443
+        host_port      = 30443
+      }
       extra_mounts {
         host_path = "/mnt/proxmox"
         container_path = "/mnt/thumbdrive"
       }
+      extra_mounts {
+        host_path      = abspath(local_file.oidc_ca_crt.filename)
+        container_path = "/etc/oidc/ca.crt"
+      }
 
       kubeadm_config_patches = [<<-EOT
         kind: ClusterConfiguration
+        apiVersion: kubeadm.k8s.io/v1beta3
         apiServer:
           extraArgs:
             oidc-issuer-url: https://keycloak.localtest.me:30443/auth/realms/kubernetes
